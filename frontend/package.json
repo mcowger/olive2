@@ -11,26 +11,27 @@
     "generate:api": "pnpm dlx --package openapi-typescript@7.13.0 --package typescript@5.9.3 openapi-typescript ../backend/openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
-    "@assistant-ui/react": "^0.15.16",
-    "dompurify": "^3.2.4",
-    "lucide-react": "^0.545.0",
-    "marked": "^15.0.7",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "@assistant-ui/react": "^0.15.38",
+    "dompurify": "^3.5.0",
+    "lucide-react": "^1.84.0",
+    "marked": "^18.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@babel/core": "^8.1.4",
+    "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/dompurify": "^3.0.5",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.5.0",
-    "autoprefixer": "^10.4.20",
-    "babel-plugin-react-compiler": "^19.0.0-beta-e552027-20250112",
-    "daisyui": "^5.7.50",
-    "postcss": "^8.5.1",
-    "tailwindcss": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "daisyui": "^5.8.3",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^6.2.0"
+    "vite": "^8.4.0"
   }
 }

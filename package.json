@@ -1,5 +1,5 @@
 {
   "devDependencies": {
-    "agent-browser": "^0.39.1"
+    "agent-browser": "^0.45.0"
   }
 }

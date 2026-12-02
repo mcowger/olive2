@@ -8,6 +8,12 @@ day its changes merged (`## [YYYY-MM-DD]`), with entries grouped under
 `Added` / `Changed` / `Fixed` — pushing a tag publishes the image and turns
 every section newer than the previous tag into the GitHub release notes.
 
+## [2026-12-02]
+
+### Changed
+
+- Updated backend and frontend dependencies to their latest versions, including Vite 8, `@vitejs/plugin-react` 6, `lucide-react` 1, `marked` 18, `google-genai` 3, `fastapi` 0.165, `dbos` 3.7, `transformers` 5.25, and `torch` 2.15.
+
 ## [2026-11-22]
 
 ### Added
