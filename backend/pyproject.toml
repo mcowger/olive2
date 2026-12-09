@@ -28,6 +28,7 @@ dependencies = [
   "mcp>=1.6.0",
   "torch>=2.8.0",
   "torchaudio>=2.8.0",
+  "torchcodec>=1.0.0",
   "transformers>=5.4.0",
   "onnxruntime>=1.20.0",
   "huggingface-hub>=0.28.1",
@@ -70,6 +71,9 @@ torch = [
   { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
 ]
 torchaudio = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+torchcodec = [
   { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
 ]
 

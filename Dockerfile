@@ -9,10 +9,10 @@ ARG OLIVE_BUILD_SHA=""
 ARG OLIVE_BUILD_DATE=""
 
 # Stage 1: Build Frontend SPA with Vite + pnpm
-FROM node:22-slim AS web-builder
+FROM node:26-slim AS web-builder
 WORKDIR /frontend
 
-RUN corepack enable && corepack prepare pnpm@10.10.0 --activate
+RUN npm install -g pnpm@12.9.1
 
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
