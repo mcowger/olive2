@@ -22,6 +22,12 @@ from .layout import meeting_paths
 from .ml.audio import enhance_audio_file_async
 from .schemas import LogItem
 from .services.ingest import IngestService
+from .services.meeting_export import (
+    attachment_content_disposition,
+    meeting_export_filename,
+    render_meeting_markdown,
+    resolve_export_timezone,
+)
 from .services.meetings import (
     delete_meeting,
     get_meeting,
@@ -767,6 +773,24 @@ def create_app(options: dict[str, Any] | None = None, **kwargs: Any) -> FastAPI:
             else reidentify_status
         )
         return JSONResponse(payload)
+
+    @app.get("/api/meetings/{meeting_id}/export")
+    async def get_meeting_export_route(meeting_id: str, request: Request) -> Response:
+        q = request.query_params
+        detail = get_meeting(
+            db,
+            meeting_id,
+            meetings_dir,
+            {"includeTranscript": True, "includeSummaries": True, "includeVoiceprints": False},
+        )
+        if not detail:
+            return JSONResponse({"error": "Meeting not found"}, status_code=404)
+
+        markdown = render_meeting_markdown(detail, resolve_export_timezone(q.get("tz")))
+        headers: dict[str, str] = {}
+        if _bool_query_param(q.get("download"), False):
+            headers["Content-Disposition"] = attachment_content_disposition(meeting_export_filename(detail))
+        return Response(markdown, media_type="text/markdown", headers=headers)
 
     @app.put("/api/meetings/{meeting_id}/title")
     async def put_meeting_title_route(meeting_id: str, request: Request) -> JSONResponse:

@@ -2861,6 +2861,16 @@ function MeetingDetailView({
                 </button>
               )}
 
+              <a
+                href={`/api/meetings/${meetingId}/export?download=1&tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone)}`}
+                download
+                className="btn inline-flex min-h-[44px] items-center gap-1.5 shrink-0"
+                title="Download this meeting's details, summaries, and transcript as a Markdown file"
+              >
+                <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Export Markdown</span>
+              </a>
+
               <button
                 type="button"
                 onClick={() => void handleDeleteMeeting()}

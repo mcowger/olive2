@@ -8,6 +8,12 @@ day its changes merged (`## [YYYY-MM-DD]`), with entries grouped under
 `Added` / `Changed` / `Fixed` — pushing a tag publishes the image and turns
 every section newer than the previous tag into the GitHub release notes.
 
+## [2026-12-10]
+
+### Added
+
+- **Export a meeting as Markdown** — a new **Export Markdown** button on the meeting page downloads one `.md` file with the meeting's title, date, duration, tags, and speakers as front matter, every summary (primary first), and the transcript as speaker turns with timestamps. Dates use your browser's time zone, and the file is named after the meeting's folder. Also available as `GET /api/meetings/{id}/export` (`tz` takes an IANA time zone name and defaults to UTC; `download=1` sends the file as an attachment).
+
 ## [2026-12-02]
 
 ### Changed

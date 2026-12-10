@@ -225,6 +225,59 @@ Large sections are opt-out via query flags: `?includeTranscript=false` skips
 `summaries[]` bodies, `?includeVoiceprints=false` strips raw voiceprint vectors
 from `speakers` (identity + `enrolledAt` kept).
 
+## `GET /api/meetings/:id/export?tz&download`
+
+Returns HTTP 200 with the meeting as one Markdown document (`text/markdown`), or
+HTTP 404 for an unknown meeting. The document is built from the same aggregate as
+`GET /api/meetings/:id`:
+
+* YAML front matter: `title`, `date` (ISO 8601 start time), `duration_minutes`, `source`,
+  `tags`, `speakers`, `olive_id`.
+* Every summary, primary first (`## Summary`, then `## Additional summary (<provider>)`).
+* The primary transcript as speaker turns, each prefixed with the offset where the turn
+  starts. Consecutive segments from one speaker are joined into a single turn.
+
+```markdown
+---
+title: "Design review"
+date: 2026-12-10T08:33:12-06:00
+duration_minutes: 61
+source: upload
+tags: ["project"]
+speakers: ["Priya Shah", "Sam Ortiz"]
+olive_id: uuid
+---
+
+# Design review
+
+Thursday, December 10, 2026, 8:33 AM to 9:34 AM CST (61 min)
+
+**Tags:** project
+
+**Speakers:** Priya Shah, Sam Ortiz
+
+## Summary
+
+...
+
+## Transcript
+
+**[00:00] Priya Shah:** Morning all. Let's start.
+
+**[00:09] Speaker 2:** Sounds good.
+
+**[01:02:03] Sam Ortiz:** An hour in.
+```
+
+* `tz`: IANA time zone name (e.g. `America/Chicago`) used for `date` and the date line.
+  Defaults to UTC; unknown names also fall back to UTC.
+* `download`: `1` / `true` adds a `Content-Disposition: attachment` header. The file name is
+  the meeting's folder name plus `.md` (`YYYY-MM-DD_<sanitized_title>__<id8>.md`).
+
+`speakers` lists the people named in the transcript in order of first appearance. Generic
+labels such as `Speaker 2` stay on their turns but are not listed. Transcripts stored as
+Plaud's list format are rendered the same way, and plain-text transcripts are included as they are.
+
 ## `POST /api/meetings/:id/transcribe`
 
 Triggers Speechmatics transcription for a meeting's recording.
