@@ -14,6 +14,10 @@ every section newer than the previous tag into the GitHub release notes.
 
 - **Export a meeting as Markdown** — a new **Export Markdown** button on the meeting page downloads one `.md` file with the meeting's title, date, duration, tags, and speakers as front matter, every summary (primary first), and the transcript as speaker turns with timestamps. Dates use your browser's time zone, and the file is named after the meeting's folder. Also available as `GET /api/meetings/{id}/export` (`tz` takes an IANA time zone name and defaults to UTC; `download=1` sends the file as an attachment).
 
+### Changed
+
+- Updated backend and frontend dependencies to their latest versions, including FastAPI 0.166, SQLAlchemy 2.1, transformers 5.27, pyannote-audio 4.2, google-genai 3.8, vite 8.4, and TypeScript 7. The Docker image and CI now build with Node 26 and pnpm 12.
+
 ## [2026-12-02]
 
 ### Changed
